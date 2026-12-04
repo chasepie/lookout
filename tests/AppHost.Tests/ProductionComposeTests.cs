@@ -5,7 +5,7 @@ using YamlDotNet.Serialization;
 namespace ChasePie.Lookout.AppHost.Tests;
 
 /// <summary>
-/// The Docker Compose files `aspire publish` writes: what each service can reach, how it's locked down, and which secrets
+/// The Docker Compose files `dotnet aspire publish` writes: what each service can reach, how it's locked down, and which secrets
 /// it gets. See docs/security.md.
 /// </summary>
 [TestClass]

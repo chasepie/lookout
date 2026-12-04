@@ -1,0 +1,8 @@
+#!/bin/sh
+# The Aspire CLI for the VS Code extension (aspire.aspireCliExecutablePath in settings.json): the local .NET tool's version
+# from dotnet-tools.json, run with dnx. Not `dotnet aspire`, which finds the manifest from the working directory, and the
+# extension runs this from outside the repo.
+set -eu
+manifest="$(dirname "$0")/../dotnet-tools.json"
+version="$(sed -n '/"aspire.cli"/,/"version"/ s/.*"version": *"\([^"]*\)".*/\1/p' "$manifest")"
+exec dotnet dnx --yes "aspire.cli@$version" -- "$@"

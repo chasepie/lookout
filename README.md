@@ -98,7 +98,9 @@ If the key is ever exposed, generate a new one, replace the secret, and delete t
 
 You need the .NET SDK in [`global.json`](global.json), the Node version in [`.nvmrc`](.nvmrc), and Docker. The
 Aspire CLI is a local .NET tool (`dotnet aspire`, pinned in [`dotnet-tools.json`](dotnet-tools.json)), which the
-AppHost runs the dashboard from; an `aspire` installed globally isn't used.
+AppHost runs the dashboard from. VS Code's Aspire extension uses it too (`.vscode/settings.json`). Every Aspire CLI on
+a machine shares the dashboard and DCP in `~/.aspire/bundle`, so if you also install one globally, keep it at this
+version: another version can replace the bundle Lookout runs with.
 
 ```sh
 npm ci
