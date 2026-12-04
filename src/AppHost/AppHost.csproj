@@ -8,7 +8,6 @@
     <IsAspireHost>true</IsAspireHost>
     <!-- The dashboard and DCP come from the Aspire CLI: the local .NET tool in dotnet-tools.json, through dnx, rather
          than whichever `aspire` is on PATH. Its version must match the Aspire.Hosting.* packages'. -->
-    <AspireUseCliBundle>true</AspireUseCliBundle>
     <AspireCliInvocationMode>Dnx</AspireCliInvocationMode>
   </PropertyGroup>
 
