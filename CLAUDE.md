@@ -26,7 +26,10 @@ A monorepo with a .NET solution (`Lookout.slnx`) and npm workspaces (root `packa
 - `src/Core/`: types shared by Backend, Runner and AppHost: the C# records, the environment variable names (`EnvVars`),
   the watch scripts directory (`WatchScriptsDirectory`), the key the Backend authenticates to the Runner with
   (`RunnerApiKey`) and the repo root lookup (`RepoRoot`).
-- `src/AppHost/`: Aspire AppHost, in two halves.
+- `src/AppHost/`: Aspire AppHost, a plain `Microsoft.NET.Sdk` project (not the deprecated `Aspire.AppHost.Sdk`) that
+  takes the dashboard and DCP from the Aspire CLI. That's the local .NET tool in `dotnet-tools.json`
+  (`AspireCliInvocationMode` is `Dnx`), run as `dotnet aspire`; bump it with the `Aspire.Hosting.*` packages. It
+  starts the Backend by its path with `AddDotnetProject`, not `AddProject<Projects.*>`. In two halves:
   - `dotnet run --project src/AppHost` (`Development.cs`, which needs Docker) starts Runner, Backend, the frontend and
     browserless (Chromium for watch runs) and, when the OpenVPN credentials are in `.env`, gluetun (the VPN proxy for
     watches with `UseVpn`). It builds the Runner's container from `src/Runner/Dockerfile` and mounts the scripts

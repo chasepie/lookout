@@ -1,14 +1,21 @@
-<Project Sdk="Aspire.AppHost.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
     <UserSecretsId>dc03b71d-2513-4c35-bf12-acf6a6197f00</UserSecretsId>
+    <!-- Set before restore, which Aspire.Hosting.AppHost only sets after, so tools can tell this is an AppHost -->
+    <IsAspireHost>true</IsAspireHost>
+    <!-- The dashboard and DCP come from the Aspire CLI: the local .NET tool in dotnet-tools.json, through dnx, rather
+         than whichever `aspire` is on PATH. Its version must match the Aspire.Hosting.* packages'. -->
     <AspireUseCliBundle>true</AspireUseCliBundle>
+    <AspireCliInvocationMode>Dnx</AspireCliInvocationMode>
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
     <PackageReference Include="Aspire.Hosting.Docker" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="Aspire.Hosting.JavaScript" />
     <PackageReference Include="dotenv.net" />
   </ItemGroup>
@@ -18,9 +25,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../Backend/Backend.csproj" />
-    <!-- A library for the shared environment variable names, not a service to start -->
-    <ProjectReference Include="../Core/Core.csproj" IsAspireProjectResource="false" />
+    <!-- The shared environment variable names. The Backend isn't referenced: AddDotnetProject builds it by its path. -->
+    <ProjectReference Include="../Core/Core.csproj" />
   </ItemGroup>
 
 </Project>

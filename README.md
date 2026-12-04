@@ -96,10 +96,13 @@ If the key is ever exposed, generate a new one, replace the secret, and delete t
 
 ## Developing
 
-You need the .NET SDK in [`global.json`](global.json), the Node version in [`.nvmrc`](.nvmrc), and Docker.
+You need the .NET SDK in [`global.json`](global.json), the Node version in [`.nvmrc`](.nvmrc), and Docker. The
+Aspire CLI is a local .NET tool (`dotnet aspire`, pinned in [`dotnet-tools.json`](dotnet-tools.json)), which the
+AppHost runs the dashboard from; an `aspire` installed globally isn't used.
 
 ```sh
 npm ci
+dotnet tool restore
 dotnet run --project src/AppHost
 ```
 

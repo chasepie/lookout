@@ -1,4 +1,5 @@
 using System.Globalization;
+using Aspire.Hosting.Dotnet;
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.AppHost;
@@ -86,7 +87,7 @@ public partial class Program
                 .WaitFor(browserless);
         }
 
-        private static IResourceBuilder<ProjectResource> AddBackend(
+        private static IResourceBuilder<DotnetProjectResource> AddBackend(
             IDistributedApplicationBuilder builder,
             DevelopmentSettings settings,
             string watchScriptsDir,
@@ -100,7 +101,7 @@ public partial class Program
                 secret: true);
 
             return builder
-                .AddProject<Projects.Backend>("backend")
+                .AddDotnetProject("backend", "../Backend/Backend.csproj")
                 .WithEnvironment(EnvVars.LookoutOwnerUsername, owner.Username)
                 .WithEnvironment(EnvVars.LookoutOwnerPassword, ownerPassword)
                 .WithEnvironment(EnvVars.LookoutRunnerUrl, runner.GetEndpoint("http"))
@@ -121,7 +122,7 @@ public partial class Program
             OpenVpnCredentials openVpn,
             IResourceBuilder<ContainerResource> browserless,
             IResourceBuilder<ContainerResource> runner,
-            IResourceBuilder<ProjectResource> backend)
+            IResourceBuilder<DotnetProjectResource> backend)
         {
             var dataDir = settings.GluetunDataDir();
 
@@ -210,7 +211,7 @@ public partial class Program
         // Backend through proxy.conf.mjs, which targets the Backend's launch profile port (7070). Serving both from
         // one origin is what lets the session cookie and the CSRF checks work.
         // The AppHost runs `npm install` before starting it; the packages come from the root npm workspace.
-        private static void AddFrontend(IDistributedApplicationBuilder builder, IResourceBuilder<ProjectResource> backend)
+        private static void AddFrontend(IDistributedApplicationBuilder builder, IResourceBuilder<DotnetProjectResource> backend)
         {
             var frontend = builder
                 .AddJavaScriptApp("frontend", "../frontend", "start")
