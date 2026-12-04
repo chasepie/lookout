@@ -125,12 +125,22 @@ public partial class Vpn(
     {
         if (UtcNow < _nextWatchSwitchTime)
         {
-            return new WatchSwitchPlan(null, NoRegionLeft: false);
+            return new WaitToSwitch();
         }
 
         var planned = await PlanAsync(
             SwitchKind.ForWatch, null, cancellationToken, forWatchId: watchId, avoidedByWatch: avoidedByWatch);
-        return new WatchSwitchPlan(planned.Switch, planned.NoRegionLeft);
+
+        if (planned.NoRegionLeft)
+        {
+            return new NoRegionLeft();
+        }
+        else if (planned.Switch is { } toSwitch)
+        {
+            return toSwitch;
+        }
+
+        return new WaitToSwitch();
     }
 
     /// <summary>
@@ -692,15 +702,21 @@ public sealed class VpnSwitch
 }
 
 /// <summary>
-/// What <see cref="Vpn.PlanSwitchForWatchAsync"/> made of a run in a region its watch avoids. With neither, the run
-/// waits, as other runs may start meanwhile: a switch for a watch failed less than a minute ago, or the region couldn't be
-/// picked, which is recorded as the VPN's error.
+/// What <see cref="Vpn.PlanSwitchForWatchAsync"/> made of a run in a region its watch avoids: the switch away from the
+/// region, <see cref="NoRegionLeft"/>, or <see cref="WaitToSwitch"/>.
 /// </summary>
-/// <param name="Switch">The switch away from the region, if one is planned.</param>
-/// <param name="NoRegionLeft">
-/// Whether the watch avoids every region the VPN may switch to for it, so its run can't start until the Owner clears one.
-/// </param>
-public sealed record WatchSwitchPlan(VpnSwitch? Switch, bool NoRegionLeft);
+public readonly union WatchSwitchPlan(VpnSwitch, NoRegionLeft, WaitToSwitch);
+
+/// <summary>
+/// The watch avoids every region the VPN may switch to for it, so its run can't start until the Owner clears one.
+/// </summary>
+public sealed record NoRegionLeft;
+
+/// <summary>
+/// No switch is planned yet, so the run waits, as other runs may start meanwhile: a switch for a watch failed less than a
+/// minute ago, or the region couldn't be picked, which is recorded as the VPN's error.
+/// </summary>
+public sealed record WaitToSwitch;
 
 /// <summary>
 /// How <see cref="Vpn.RequestSwitchAsync"/> took a switch the Owner asked for.

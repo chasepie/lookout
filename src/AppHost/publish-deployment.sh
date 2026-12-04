@@ -10,7 +10,7 @@ trap 'rm -rf "$output"' EXIT
 # directly rather than with `dotnet run` or `aspire publish`: the first stays open like a development run, and the second
 # needs the Aspire CLI.
 dotnet build "$repo_root/src/AppHost" --verbosity quiet
-dotnet "$repo_root/src/AppHost/bin/Debug/net10.0/AppHost.dll" --operation publish --step publish --output-path "$output"
+dotnet "$repo_root/src/AppHost/bin/Debug/net11.0/AppHost.dll" --operation publish --step publish --output-path "$output"
 cp "$output/docker-compose.yaml" "$repo_root/deploy/docker-compose.yaml"
 # Compose reads .env, which holds the deployment's values, so the generated one is only an example to copy
 cp "$output/.env" "$repo_root/deploy/.env.example"

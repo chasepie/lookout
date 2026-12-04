@@ -70,6 +70,10 @@ public sealed partial class NotificationSender(
                 deliveries.Add(DeliverAsync(delivery, stoppingToken));
             }
         }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            // Cancelled by stopping or by disposal, not a failure, which the host would log and, since .NET 11, rethrow
+        }
         finally
         {
             await Task.WhenAll(deliveries);

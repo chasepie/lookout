@@ -20,7 +20,7 @@ COPY src/frontend/ src/frontend/
 RUN npm run build -w src/frontend
 
 # Without an apphost, the published app runs on any platform's runtime, so it's built natively too
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS backend
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS backend
 WORKDIR /src
 COPY global.json Directory.Build.props Directory.Packages.props ./
 COPY src/Core/Core.csproj src/Core/
@@ -34,7 +34,7 @@ COPY src/ServiceDefaults/ src/ServiceDefaults/
 COPY src/Backend/ src/Backend/
 RUN dotnet publish src/Backend/Backend.csproj -c Release --no-restore -p:UseAppHost=false -o /out
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 # tini as PID 1, which reaps processes and passes signals on. .NET as PID 1 would ignore the SIGABRT of its own crash,
 # since the kernel drops signals PID 1 has no handler for, and spin instead of exiting.
 RUN apt-get update \

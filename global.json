@@ -1,11 +1,11 @@
 {
   "sdk": {
-    "version": "10.0.403",
+    "version": "11.0.100",
     "rollForward": "latestFeature"
   },
   "msbuild-sdks": {
     "Aspire.AppHost.Sdk": "13.6.5",
-    "MSTest.Sdk": "4.5.1"
+    "MSTest.Sdk": "4.5.3"
   },
   "test": {
     "runner": "Microsoft.Testing.Platform"

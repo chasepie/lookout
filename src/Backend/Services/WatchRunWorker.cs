@@ -261,17 +261,19 @@ public partial class WatchRunWorker(
                 continue;
             }
 
-            var plan = await vpn.PlanSwitchForWatchAsync(run.WatchId, avoided, stoppingToken);
-            if (plan.NoRegionLeft)
+            switch (await vpn.PlanSwitchForWatchAsync(run.WatchId, avoided, stoppingToken))
             {
-                await EndWithNoRegionLeftAsync(dbContext, run.Id, stoppingToken);
-            }
-            else if (plan.Switch is not null)
-            {
-                // From now on no VPN run starts, so the switch waits only for those in progress. The next turn makes it
-                // if none is
-                _plannedSwitch = plan.Switch;
-                Wake();
+                case NoRegionLeft:
+                    await EndWithNoRegionLeftAsync(dbContext, run.Id, stoppingToken);
+                    break;
+                case VpnSwitch planned:
+                    // From now on no VPN run starts, so the switch waits only for those in progress. The next turn makes
+                    // it if none is
+                    _plannedSwitch = planned;
+                    Wake();
+                    break;
+                case WaitToSwitch:
+                    break;
             }
         }
     }
