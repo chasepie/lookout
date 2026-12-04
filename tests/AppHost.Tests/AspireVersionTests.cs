@@ -27,6 +27,6 @@ public sealed class AspireVersionTests
             .ToList();
 
         Assert.IsNotEmpty(hostingVersions);
-        Assert.AreSequenceEqual(new[] { cliVersion }, hostingVersions);
+        Assert.AreSequenceEqual([cliVersion], hostingVersions);
     }
 }
