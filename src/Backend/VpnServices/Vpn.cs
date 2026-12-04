@@ -700,7 +700,7 @@ public sealed class VpnSwitch
 /// What <see cref="Vpn.PlanSwitchForWatchAsync"/> made of a run in a region its watch avoids: the switch away from the
 /// region, <see cref="NoRegionLeft"/>, or <see cref="WaitToSwitch"/>.
 /// </summary>
-public union WatchSwitchPlan(VpnSwitch, NoRegionLeft, WaitToSwitch);
+public readonly union WatchSwitchPlan(VpnSwitch, NoRegionLeft, WaitToSwitch);
 
 /// <summary>
 /// The watch avoids every region the VPN may switch to for it, so its run can't start until the Owner clears one.
