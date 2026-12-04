@@ -1,5 +1,6 @@
 using ChasePie.Lookout.Backend.Services;
 using ChasePie.Lookout.Core;
+
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ChasePie.Lookout.Backend.IntegrationTests;

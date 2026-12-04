@@ -1,4 +1,5 @@
 using System.Net;
+
 using ChasePie.Lookout.Backend.Auth;
 
 namespace ChasePie.Lookout.Backend.UnitTests;

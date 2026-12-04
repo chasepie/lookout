@@ -12,7 +12,7 @@ The AppHost (`src/AppHost`) starts everything: the Backend at `https://localhost
 
 ## Prerequisites
 
-- Docker running, the Aspire CLI (`aspire`), the .NET SDK and Node, with `npm install` done at the repo root
+- Docker running, the .NET SDK with `dotnet tool restore` done (for `dotnet aspire`), and Node, with `npm install` done at the repo root
   (`screenshot.mjs` imports `playwright` from `node_modules`).
 - A `.env` at the repo root with `LOOKOUT_OWNER_USERNAME` and `LOOKOUT_OWNER_PASSWORD`, and, for VPN watches,
   `GLUETUN_OPENVPN_USER` and `GLUETUN_OPENVPN_PASSWORD` (see the README's settings table).
@@ -57,7 +57,7 @@ The sample scripts in `watch-scripts/`:
 
 - **The AppHost reads `.env` only, once, at start**: process environment variables don't reach the services. So
   `start` appends a marked block to `.env` (the limit and the throwaway `LOOKOUT_DATABASE_DIR` and
-  `LOOKOUT_WATCH_SCRIPTS_DIR` under `.docker-volumes/run-lookout/data`), and removes it as soon as `aspire run --detach`
+  `LOOKOUT_WATCH_SCRIPTS_DIR` under `.docker-volumes/run-lookout/data`), and removes it as soon as `dotnet aspire run --detach`
   returns. `stop` removes it too, in case `start` was interrupted. If `.env` ever has a `# >>> run-lookout` block left
   in it, delete it.
 - **The throwaway data lives under `.docker-volumes/`** on purpose: it's gitignored, and Docker Desktop shares it, so
@@ -65,19 +65,19 @@ The sample scripts in `watch-scripts/`:
 - **Never `rm -rf` and recreate the scripts directory just before starting.** Docker Desktop's file sharing went on
   seeing the recreated directory as missing (`bind source path does not exist: /host_mnt/...`). The Runner then failed
   to start, and wasn't retried, so the Backend waited for it forever. `start` empties the directories instead.
-  If a resource still fails to start, `start` stops waiting and names it; `aspire logs <name> --apphost src/AppHost`
+  If a resource still fails to start, `start` stops waiting and names it; `dotnet aspire logs <name> --apphost src/AppHost`
   shows why.
 - **Right after `start`, the Backend makes its first VPN switch**, so VPN runs queued straight away stay `Created`
   until it's done (`$L vpn` shows the switch in progress).
 - **The Backend picks up switch requests, and starts runs, about once a second.** `switch` waits until its switch has
   begun, and `wait-idle` needs to see nothing waiting or running twice, 2 seconds apart, before it returns.
-- **`frontend-browser` always shows `FailedToStart`** in `aspire describe` and the dashboard: it's the VS Code browser
+- **`frontend-browser` always shows `FailedToStart`** in `dotnet aspire describe` and the dashboard: it's the VS Code browser
   debugger, and fails outside VS Code. Ignore it.
-- **`aspire run --detach` returns before the services are up.** `start` then waits for `/api/auth/me` to answer 401 and
+- **`dotnet aspire run --detach` returns before the services are up.** `start` then waits for `/api/auth/me` to answer 401 and
   the frontend to answer 200.
 - **Requests that change data need `X-Lookout-Request` and a same-origin `Origin`** (`https://localhost:7070`),
   or the Backend's CSRF check refuses them. `lookout.sh api` sends both.
-- **`aspire stop` returns before the containers are gone**; gluetun takes a few seconds more. `stop` waits for them.
+- **`dotnet aspire stop` returns before the containers are gone**; gluetun takes a few seconds more. `stop` waits for them.
   `SIGINT` to `dotnet run --project src/AppHost` didn't stop it either; `SIGINT` to its `aspire run` child did.
 - **The Backend's logs aren't in `.docker-volumes/run-lookout/apphost.log`.** That only has the CLI's output; the
   services' logs are in the Aspire dashboard, whose URL with its login token is in that log.

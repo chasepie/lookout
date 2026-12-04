@@ -1,5 +1,6 @@
 using ChasePie.Lookout.Backend.VpnServices;
 using ChasePie.Lookout.Core;
+
 using Microsoft.Extensions.Configuration;
 
 namespace ChasePie.Lookout.Backend.UnitTests;

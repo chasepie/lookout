@@ -1,6 +1,8 @@
 using System.Linq.Expressions;
+
 using ChasePie.Lookout.Core;
 using ChasePie.Lookout.Backend.Services;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace ChasePie.Lookout.Backend.Controllers;

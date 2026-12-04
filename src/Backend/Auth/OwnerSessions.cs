@@ -1,4 +1,5 @@
 using ChasePie.Lookout.Backend.Database;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace ChasePie.Lookout.Backend.Auth;

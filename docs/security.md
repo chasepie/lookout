@@ -273,7 +273,7 @@ forms.
 
 ## Production deployment
 
-`aspire publish` writes the production deployment, `deploy/docker-compose.yaml`, from `src/AppHost/Production.cs`;
+`dotnet aspire publish` writes the production deployment, `deploy/docker-compose.yaml`, from `src/AppHost/Production.cs`;
 `deploy/README.md` says how to run it. Every service is a container, which development can't do without losing the
 Backend's debugger, so production can limit what each one reaches. Why the file is generated and committed, why the
 Backend reaches gluetun through relays, and why the secrets are in `.env` are ADRs

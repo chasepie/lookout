@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net;
 using System.Text;
+
 using ChasePie.Lookout.Backend.VpnServices;
 
 namespace ChasePie.Lookout.Backend.UnitTests;

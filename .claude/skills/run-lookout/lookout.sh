@@ -70,8 +70,8 @@ cmd_start() {
   trap strip_overlay EXIT
 
   echo "Starting the AppHost (limit $limit); the first start builds the Runner's image and takes minutes..."
-  (cd "$ROOT" && aspire run --detach --non-interactive --nologo --apphost src/AppHost) > "$STATE/apphost.log" 2>&1 \
-    || { cat "$STATE/apphost.log"; die "aspire run failed"; }
+  (cd "$ROOT" && dotnet aspire run --detach --non-interactive --nologo --apphost src/AppHost) > "$STATE/apphost.log" 2>&1 \
+    || { cat "$STATE/apphost.log"; die "dotnet aspire run failed"; }
   strip_overlay
   trap - EXIT
 
@@ -82,7 +82,7 @@ cmd_start() {
     [ "$(curl -sk -o /dev/null -w '%{http_code}' $BACKEND/api/auth/me)" = 401 ] && break
     if [ $((i % 5)) = 0 ]; then
       failed=$(failed_resources)
-      [ -z "$failed" ] || die "failed to start: $failed. See: aspire logs <name> --apphost src/AppHost; then $0 stop"
+      [ -z "$failed" ] || die "failed to start: $failed. See: dotnet aspire logs <name> --apphost src/AppHost; then $0 stop"
     fi
     sleep 2
   done
@@ -97,7 +97,7 @@ cmd_start() {
 
 # The AppHost's resources that failed to start, by name
 failed_resources() {
-  (cd "$ROOT" && aspire describe --format json --nologo --apphost src/AppHost 2>/dev/null) | python3 -c '
+  (cd "$ROOT" && dotnet aspire describe --format json --nologo --apphost src/AppHost 2>/dev/null) | python3 -c '
 import json, sys
 try:
     d = json.load(sys.stdin)
@@ -110,10 +110,10 @@ print(" ".join(r.get("name", "?") for r in resources
 }
 
 cmd_stop() {
-  (cd "$ROOT" && aspire stop --non-interactive --nologo --apphost src/AppHost) || true
+  (cd "$ROOT" && dotnet aspire stop --non-interactive --nologo --apphost src/AppHost) || true
   strip_overlay
   rm -f "$JAR"
-  # aspire stop returns before the containers are gone; gluetun takes a few seconds longer
+  # dotnet aspire stop returns before the containers are gone; gluetun takes a few seconds longer
   for _ in $(seq 1 30); do
     docker ps --format '{{.Names}}' | grep -qE '^(gluetun|gluetun-updater|browserless|runner|tunnel-proxy)-' || return 0
     sleep 1

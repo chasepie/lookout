@@ -10,6 +10,13 @@
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <AnalysisMode>Recommended</AnalysisMode>
+    <!--
+      Keeps the code-style rules to the severities in .editorconfig. The build already does, since the SDK adds no
+      code-style config of its own below analysis level 12 unless this is set, and Default's is empty. C# Dev Kit 11.12.6
+      instead applies AnalysisMode's Recommended code-style config, so VS Code shows rules the build doesn't, such as
+      IDE0008 and IDE0055, as errors. Remove this once Dev Kit matches the build.
+    -->
+    <AnalysisModeStyle>Default</AnalysisModeStyle>
 
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>

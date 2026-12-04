@@ -1,6 +1,7 @@
 using ChasePie.Lookout.Backend.Database;
 using ChasePie.Lookout.Backend.Notifications;
 using ChasePie.Lookout.Core;
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

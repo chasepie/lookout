@@ -1,6 +1,8 @@
 using System.Net;
+
 using ChasePie.Lookout.Backend.Notifications;
 using ChasePie.Lookout.Tests;
+
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ChasePie.Lookout.Backend.UnitTests;

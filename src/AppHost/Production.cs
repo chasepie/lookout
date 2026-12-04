@@ -2,13 +2,14 @@ using Aspire.Hosting.Docker;
 using Aspire.Hosting.Docker.Resources.ComposeNodes;
 using Aspire.Hosting.Docker.Resources.ServiceNodes;
 using Aspire.Hosting.Docker.Resources.ServiceNodes.Swarm;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.AppHost;
 
 public partial class Program
 {
-    // `aspire publish`: every service a container, as the Docker Compose files in deploy/. Nothing here may come from this
+    // `dotnet aspire publish`: every service a container, as the Docker Compose files in deploy/. Nothing here may come from this
     // machine (no .env, no paths, no generated values), so the files come out the same wherever they're published, and CI
     // checks the committed ones are current. Every setting, secrets included, comes from the deployment's .env.
     // deploy/README.md says how to run them, and docs/security.md why they're built this way.

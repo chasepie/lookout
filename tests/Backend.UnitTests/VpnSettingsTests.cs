@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.Backend.UnitTests;

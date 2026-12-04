@@ -1,7 +1,8 @@
 using System.Net;
-using System.Net.Http.Json;
 using System.Text.Json;
+
 using ChasePie.Lookout.Core;
+
 using Microsoft.AspNetCore.Mvc;
 
 namespace ChasePie.Lookout.Runner.IntegrationTests;

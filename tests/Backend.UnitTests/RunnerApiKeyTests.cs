@@ -1,6 +1,8 @@
 using System.Net;
+
 using ChasePie.Lookout.Backend.Services;
 using ChasePie.Lookout.Core;
+
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 

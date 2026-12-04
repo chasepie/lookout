@@ -1,5 +1,6 @@
 using ChasePie.Lookout.Backend.Services;
 using ChasePie.Lookout.Core;
+
 using Microsoft.Extensions.Configuration;
 
 namespace ChasePie.Lookout.Backend.UnitTests;

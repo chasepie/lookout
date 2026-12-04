@@ -1,4 +1,5 @@
 using ChasePie.Lookout.Core;
+
 using Microsoft.Extensions.Configuration;
 
 namespace ChasePie.Lookout.Backend.UnitTests;

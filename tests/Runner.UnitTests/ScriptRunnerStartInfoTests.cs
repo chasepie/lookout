@@ -1,4 +1,5 @@
 using System.Diagnostics;
+
 using ChasePie.Lookout.Core;
 using ChasePie.Lookout.Runner.Services;
 

@@ -1,5 +1,7 @@
 using System.Net;
+
 using ChasePie.Lookout.Backend.Auth;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;

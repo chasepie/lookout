@@ -1,4 +1,5 @@
 using System.Globalization;
+
 using Microsoft.Extensions.Configuration;
 
 namespace ChasePie.Lookout.Core;

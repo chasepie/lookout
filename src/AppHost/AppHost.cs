@@ -1,7 +1,7 @@
 namespace ChasePie.Lookout.AppHost;
 
 /// <summary>
-/// Runs Lookout for development (<c>dotnet run</c>), or describes its production deployment (<c>aspire publish</c>), which
+/// Runs Lookout for development (<c>dotnet run</c>), or describes its production deployment (<c>dotnet aspire publish</c>), which
 /// writes the Docker Compose files in <c>deploy/</c>. The two are built separately: in development the Backend and the
 /// frontend run on this machine where they can be debugged, while in production every service is a container on networks
 /// of its own. See <c>Development.cs</c> and <c>Production.cs</c>.

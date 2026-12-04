@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text.Json;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.Runner.Services;

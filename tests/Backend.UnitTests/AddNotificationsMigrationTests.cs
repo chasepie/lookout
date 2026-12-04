@@ -1,4 +1,5 @@
 using ChasePie.Lookout.Backend.Database;
+
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;

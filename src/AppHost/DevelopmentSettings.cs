@@ -1,4 +1,5 @@
 using ChasePie.Lookout.Core;
+
 using dotenv.net;
 
 namespace ChasePie.Lookout.AppHost;

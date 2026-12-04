@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.Backend.Auth;

@@ -1,5 +1,7 @@
 using System.Globalization;
+
 using Aspire.Hosting.Docker;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.AppHost;
@@ -7,7 +9,7 @@ namespace ChasePie.Lookout.AppHost;
 public partial class Program
 {
     /// <summary>
-    /// The deployment's settings, which <c>aspire publish</c> lists in <c>deploy/.env</c>. Ones with a default fall back to
+    /// The deployment's settings, which <c>dotnet aspire publish</c> lists in <c>deploy/.env</c>. Ones with a default fall back to
     /// it when left empty, as <c>${NAME:-default}</c>. Required ones have none, and the service that needs one refuses to
     /// start without it; one Compose reads itself, such as an image's tag, has Compose stop with a message instead, as
     /// <c>${NAME:?message}</c>.

@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.Backend.Notifications;

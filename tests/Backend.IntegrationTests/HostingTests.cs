@@ -1,7 +1,8 @@
 using System.Net;
-using System.Net.Http.Json;
+
 using ChasePie.Lookout.Backend.Auth;
 using ChasePie.Lookout.Core;
+
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Http.Features;

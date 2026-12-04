@@ -26,7 +26,12 @@ A monorepo with a .NET solution (`Lookout.slnx`) and npm workspaces (root `packa
 - `src/Core/`: types shared by Backend, Runner and AppHost: the C# records, the environment variable names (`EnvVars`),
   the watch scripts directory (`WatchScriptsDirectory`), the key the Backend authenticates to the Runner with
   (`RunnerApiKey`) and the repo root lookup (`RepoRoot`).
-- `src/AppHost/`: Aspire AppHost, in two halves.
+- `src/AppHost/`: Aspire AppHost, a plain `Microsoft.NET.Sdk` project (not the deprecated `Aspire.AppHost.Sdk`) that
+  takes the dashboard and DCP from the Aspire CLI. That's the local .NET tool in `dotnet-tools.json`
+  (`AspireCliInvocationMode` is `Dnx`), run as `dotnet aspire`; bump it with the `Aspire.Hosting.*` packages. It
+  starts the Backend by its path with `AddDotnetProject`, not `AddProject<Projects.*>`, and doesn't reference it, so
+  building the AppHost doesn't build the Backend: a Backend compile error shows as its resource failing to start, with
+  the error in the dashboard. In two halves:
   - `dotnet run --project src/AppHost` (`Development.cs`, which needs Docker) starts Runner, Backend, the frontend and
     browserless (Chromium for watch runs) and, when the OpenVPN credentials are in `.env`, gluetun (the VPN proxy for
     watches with `UseVpn`). It builds the Runner's container from `src/Runner/Dockerfile` and mounts the scripts
@@ -35,7 +40,7 @@ A monorepo with a .NET solution (`Lookout.slnx`) and npm workspaces (root `packa
     credentials, sets the services' URLs, generates new secrets on each start, bind-mounts
     `GLUETUN_DATA_DIR` as gluetun's data directory (running gluetun's updater there first if it has no servers list),
     and opens the Aspire dashboard.
-  - `aspire publish` (`Production.cs`) describes the production deployment as `deploy/docker-compose.yaml`. After
+  - `dotnet aspire publish` (`Production.cs`) describes the production deployment as `deploy/docker-compose.yaml`. After
     changing it, run `src/AppHost/publish-deployment.sh` and commit the result, which `AppHost.Tests` checks is current.
 - `src/ServiceDefaults/`: shared Aspire setup (OpenTelemetry, health checks, service discovery) referenced by Backend
   and Runner.
