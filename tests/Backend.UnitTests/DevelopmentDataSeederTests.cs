@@ -1,6 +1,7 @@
 using ChasePie.Lookout.Backend.Database;
 using ChasePie.Lookout.Backend.Services;
 using ChasePie.Lookout.Core;
+
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;

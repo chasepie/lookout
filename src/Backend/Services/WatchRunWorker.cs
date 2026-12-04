@@ -3,6 +3,7 @@ using ChasePie.Lookout.Backend.Hubs;
 using ChasePie.Lookout.Backend.Notifications;
 using ChasePie.Lookout.Backend.VpnServices;
 using ChasePie.Lookout.Core;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace ChasePie.Lookout.Backend.Services;

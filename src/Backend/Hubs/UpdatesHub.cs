@@ -1,4 +1,5 @@
 using ChasePie.Lookout.Core;
+
 using Microsoft.AspNetCore.SignalR;
 
 namespace ChasePie.Lookout.Backend.Hubs;

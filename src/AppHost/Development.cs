@@ -1,5 +1,7 @@
 using System.Globalization;
+
 using Aspire.Hosting.Dotnet;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.AppHost;

@@ -1,5 +1,6 @@
 using System.Net.Http.Headers;
 using System.Text.Json;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.Backend.VpnServices;

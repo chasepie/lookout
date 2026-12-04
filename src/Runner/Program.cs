@@ -2,7 +2,9 @@
 using ChasePie.Lookout.Core;
 using ChasePie.Lookout.Runner.Auth;
 using ChasePie.Lookout.Runner.Services;
+
 using dotenv.net.Configuration;
+
 using Scalar.AspNetCore;
 
 namespace ChasePie.Lookout.Runner;

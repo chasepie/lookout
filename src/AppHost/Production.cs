@@ -2,6 +2,7 @@ using Aspire.Hosting.Docker;
 using Aspire.Hosting.Docker.Resources.ComposeNodes;
 using Aspire.Hosting.Docker.Resources.ServiceNodes;
 using Aspire.Hosting.Docker.Resources.ServiceNodes.Swarm;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.AppHost;

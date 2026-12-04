@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Net.Http.Headers;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.Backend.Notifications;

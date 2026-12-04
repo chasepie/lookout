@@ -1,6 +1,8 @@
 using System.Net;
+
 using ChasePie.Lookout.Backend.Notifications;
 using ChasePie.Lookout.Tests;
+
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;

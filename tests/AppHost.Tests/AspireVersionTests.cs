@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Xml.Linq;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.AppHost.Tests;

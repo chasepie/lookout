@@ -3,6 +3,7 @@ using ChasePie.Lookout.Backend.Database;
 using ChasePie.Lookout.Backend.Services;
 using ChasePie.Lookout.Backend.VpnServices;
 using ChasePie.Lookout.Core;
+
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

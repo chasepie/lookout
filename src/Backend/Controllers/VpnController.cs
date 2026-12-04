@@ -1,5 +1,6 @@
 using ChasePie.Lookout.Backend.VpnServices;
 using ChasePie.Lookout.Core;
+
 using Microsoft.AspNetCore.Mvc;
 
 namespace ChasePie.Lookout.Backend.Controllers;

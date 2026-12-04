@@ -1,7 +1,9 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+
 using ChasePie.Lookout.Backend.VpnServices;
+
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ChasePie.Lookout.Backend.UnitTests;

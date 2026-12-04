@@ -1,5 +1,7 @@
 using Aspire.Hosting.Testing;
+
 using ChasePie.Lookout.Core;
+
 using YamlDotNet.Serialization;
 
 namespace ChasePie.Lookout.AppHost.Tests;
