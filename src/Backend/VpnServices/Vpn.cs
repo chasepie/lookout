@@ -130,12 +130,17 @@ public partial class Vpn(
 
         var planned = await PlanAsync(
             SwitchKind.ForWatch, null, cancellationToken, forWatchId: watchId, avoidedByWatch: avoidedByWatch);
-        return planned switch
+
+        if (planned.NoRegionLeft)
         {
-            (_, NoRegionLeft: true) => new NoRegionLeft(),
-            ({ } toSwitch, _) => toSwitch,
-            _ => new WaitToSwitch(),
-        };
+            return new NoRegionLeft();
+        }
+        else if (planned.Switch is { } toSwitch)
+        {
+            return toSwitch;
+        }
+
+        return new WaitToSwitch();
     }
 
     /// <summary>
