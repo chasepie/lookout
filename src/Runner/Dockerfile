@@ -29,7 +29,7 @@ FROM npm-manifests AS node-modules
 RUN npm ci --workspace src/Runner --omit=dev --ignore-scripts
 
 # Without an apphost, the published app runs on any platform's runtime, so it's built natively too
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS runner
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS runner
 WORKDIR /src
 COPY global.json Directory.Build.props Directory.Packages.props ./
 COPY src/Core/Core.csproj src/Core/
@@ -45,7 +45,7 @@ RUN dotnet publish src/Runner/Runner.csproj -c Release --no-restore -p:UseAppHos
 
 # The layout under /app mirrors the repo's, so the SDK's workspace link in node_modules resolves, and scripts mounted
 # at /app/scripts import from /app/node_modules
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 # Node needs libatomic, which the ASP.NET image doesn't have.
 # tini as PID 1, which reaps processes and passes signals on. .NET as PID 1 would ignore the SIGABRT of its own crash,
 # since the kernel drops signals PID 1 has no handler for, and spin instead of exiting.

@@ -93,7 +93,7 @@ public partial class VpnRegionCatalog(
             return [];
         }
 
-        var regions = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+        SortedSet<string> regions = [with(StringComparer.OrdinalIgnoreCase)];
         foreach (var server in servers.EnumerateArray())
         {
             if (server.TryGetProperty("vpn", out var vpn)
