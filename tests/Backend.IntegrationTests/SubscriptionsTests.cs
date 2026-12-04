@@ -1,5 +1,5 @@
 using System.Net;
-using System.Net.Http.Json;
+
 using ChasePie.Lookout.Core;
 
 namespace ChasePie.Lookout.Backend.IntegrationTests;

@@ -1,9 +1,10 @@
 using System.Net;
-using System.Net.Http.Json;
 using System.Text.Json;
+
 using ChasePie.Lookout.Backend.Controllers;
 using ChasePie.Lookout.Backend.Database;
 using ChasePie.Lookout.Core;
+
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ChasePie.Lookout.Backend.IntegrationTests;
